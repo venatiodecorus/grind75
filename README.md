@@ -85,6 +85,36 @@ grind75/
 └── README.md
 ```
 
+## Go Problems
+
+Go problems live in separate package directories under `src/golang`, with a shared Go module:
+
+```text
+src/golang/
+├── go.mod
+└── 206-reverse-linked-list/
+    ├── solution.go
+    └── solution_test.go
+```
+
+Run these commands from `src/golang`:
+
+```sh
+# Test a single problem (also compiles it)
+go test ./206-reverse-linked-list -v
+
+# Build a single problem without running tests
+go build ./206-reverse-linked-list
+
+# Compile a problem and its tests without running tests
+go test ./206-reverse-linked-list -run '^$'
+
+# Test every Go problem
+go test ./...
+```
+
+Each problem uses `package golang` but is isolated in its own directory, so function names and node types can be reused across problems. New problem directories follow `<number>-<problem-name>` and contain `solution.go` and `solution_test.go`. Example tests are expected to fail until the solution stub is implemented.
+
 ## Tips
 
 - Copy test cases directly from LeetCode's examples
